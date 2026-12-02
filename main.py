@@ -1,21 +1,17 @@
 import streamlit as st
+from services.database import Database
+from services.kendaraan_repo import KendaraanRepo
+from services.penyewa_repo import PenyewaRepo
+from services.sewa_repo import SewaRepo
+from ui.halaman import halaman_kendaraan, halaman_sewa
 
-class Hewan:
-    def __init__(self, nama):
-        self.nama = nama
-    def suara(self):
-        return '...'
+db = Database()
+k_repo, p_repo, s_repo = KendaraanRepo(db), PenyewaRepo(db), SewaRepo(db)
 
-class Kucing(Hewan):
-    def suara(self):
-        return "Meonggg"
+st.title("Rental Kendaraan")
+menu = st.sidebar.radio("Menu", ["Kendaraan", "Sewa"])
 
-class Ayam(Hewan):
-    def suara(self):
-        return "Crukuukkkk"
-
-pilihan = st.selectbox("Pilih hewan anda !", ["Kucing", "Ayam", "Serangga/Hewan Umum"])
-daftar = {"Kucing": Kucing, "Ayam": Ayam, "Serangga/Hewan Umum": Hewan}
-h = daftar[pilihan]("Mini")
-st.write(f"{h.nama} berkata: {h.suara()}")        
-        
+if menu == "Kendaraan":
+    halaman_kendaraan(k_repo)
+else:
+    halaman_sewa(k_repo, p_repo, s_repo)
