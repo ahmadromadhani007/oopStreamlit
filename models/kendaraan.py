@@ -2,6 +2,11 @@ from abc import ABC, abstractmethod
 
 class Kendaraan(ABC):
     def __init__(self, nama, tarif):
+        # Tambahkan validasi untuk memastikan nama tidak kosong dan tarif lebih dari 0        
+        if not nama.strip():
+            raise ValueError("Nama kendaraan tidak boleh kosong.")
+        if tarif <= 0:
+            raise ValueError("Tarif kendaraan harus lebih dari 0")
         self.__nama = nama
         self.__tarif = tarif
 
